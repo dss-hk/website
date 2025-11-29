@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional logistics services for global shipping and supply chain management">
+    <title>Global Logistics Solutions</title>
+    <style>
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #2e86c1;
+            --accent-color: #f39c12;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --text-color: #333;
+            --text-light: #fff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(26, 82, 118, 0.95);
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .language-switcher {
+            display: flex;
+            margin-left: 20px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 1px solid var(--text-light);
+            color: var(--text-light);
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-btn.active {
+            background-color: var(--text-light);
+            color: var(--primary-color);
+        }
+
+        .lang-btn:first-child {
+            border-radius: 4px 0 0 4px;
+        }
+
+        .lang-btn:last-child {
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1553413077-190dd305871c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .dynamic-text {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            min-height: 60px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #e67e22;
+            transform: translateY(-3px);
+        }
+
+        /* Section Common Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Products Section */
+        .categories-container {
+            margin-bottom: 40px;
+        }
+
+        .categories-scroll {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 0;
+            gap: 20px;
+            scrollbar-width: thin;
+        }
+
+        .categories-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .categories-scroll::-webkit-scrollbar-thumb {
+            background-color: var(--secondary-color);
+            border-radius: 4px;
+        }
+
+        .category-item {
+            flex: 0 0 auto;
+            width: 150px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .category-item:hover, .category-item.active {
+            background-color: var(--light-color);
+            transform: translateY(-5px);
+        }
+
+        .category-image {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .products-container {
+            height: 400px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 10px;
+            scrollbar-width: thin;
+        }
+
+        .products-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .products-container::-webkit-scrollbar-thumb {
+            background-color: var(--secondary-color);
+            border-radius: 4px;
+        }
+
+        .product-item {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-item:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1100;
+            overflow: hidden;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-main-image {
+            max-width: 90%;
+            max-height: 70%;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-nav:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .modal-prev {
+            left: 20px;
+        }
+
+        .modal-next {
+            right: 20px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--accent-color);
+        }
+
+        .modal-thumbnails {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            max-width: 90%;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .modal-thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .modal-thumbnail:hover, .modal-thumbnail.active {
+            opacity: 1;
+            border-color: var(--accent-color);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .contact-icon {
+            margin-right: 15px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .map-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .map-link:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(46, 134, 193, 0.2);
+        }
+
+        .contact-method {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .contact-method label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--text-light);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .dynamic-text {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: var(--primary-color);
+                transition: var(--transition);
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.show {
+                left: 0;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .dynamic-text {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .dynamic-text {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .modal-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .modal-prev {
+                left: 10px;
+            }
+
+            .modal-next {
+                right: 10px;
+            }
+
+            .modal-close {
+                top: 10px;
+                right: 15px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo" id="logo">Global Logistics</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" data-i18n="nav.home">首頁</a></li>
+                    <li><a href="#about" data-i18n="nav.about">關於我們</a></li>
+                    <li><a href="#products" data-i18n="nav.products">產品及分類</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">聯絡我們</a></li>
+                </ul>
+            </nav>
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="zh-HK">繁中</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 id="heroTitle">全球物流解決方案</h1>
+            <div class="dynamic-text" id="dynamicText">高效、可靠、全球覆蓋</div>
+            <a href="#contact" class="cta-button" data-i18n="hero.cta">聯絡我們</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title" data-i18n="about.title">關於我們</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p id="aboutText1">我們是一家專業的物流公司，擁有超過20年的行業經驗，專注於為客戶提供全方位的物流解決方案。</p>
+                    <p id="aboutText2">我們的服務範圍涵蓋海運、空運、陸運及倉儲管理，致力於為客戶提供高效、可靠且具成本效益的物流服務。</p>
+                    <p id="aboutText3">憑藉全球網絡和先進的技術平台，我們能夠確保您的貨物安全、準時地送達目的地。</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Logistics Operations">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title" data-i18n="products.title">產品及分類</h2>
+            <div class="categories-container">
+                <div class="categories-scroll" id="categoriesScroll">
+                    <!-- Categories will be loaded from JSON -->
+                </div>
+            </div>
+            <div class="products-container" id="productsContainer">
+                <!-- Products will be loaded from JSON -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" data-i18n="contact.title">聯絡我們</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-details">
+                        <h3 data-i18n="contact.info">聯絡資訊</h3>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <p id="contactAddress">香港九龍觀塘海濱道123號物流中心大廈15樓</p>
+                                <a href="https://maps.google.com/?q=香港九龍觀塘海濱道123號物流中心大廈15樓" target="_blank" class="map-link" data-i18n="contact.viewMap">查看地圖</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <p id="contactPhone">+852 1234 5678</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <p id="contactEmail">info@globallogistics.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label" data-i18n="contact.form.name">姓名*</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label" data-i18n="contact.form.email">電郵*</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label" data-i18n="contact.form.phone">電話*</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="contact.form.contactMethod">聯絡方式*</label>
+                            <div class="contact-method">
+                                <label><input type="radio" name="contactMethod" value="email" checked> <span data-i18n="contact.form.emailOption">電郵</span></label>
+                                <label><input type="radio" name="contactMethod" value="phone"> <span data-i18n="contact.form.phoneOption">電話</span></label>
+                                <label><input type="radio" name="contactMethod" value="both"> <span data-i18n="contact.form.both">兩者皆可</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="requirements" class="form-label" data-i18n="contact.form.requirements">您的需求*</label>
+                            <textarea id="requirements" class="form-control" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" data-i18n="contact.form.submit">提交</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title" data-i18n="footer.company">公司</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about" data-i18n="nav.about">關於我們</a></li>
+                        <li><a href="#products" data-i18n="nav.products">產品及分類</a></li>
+                        <li><a href="#contact" data-i18n="nav.contact">聯絡我們</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title" data-i18n="footer.services">服務</h3>
+                    <ul class="footer-links" id="servicesList">
+                        <!-- Services will be loaded from JSON -->
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title" data-i18n="footer.contact">聯絡資訊</h3>
+                    <p id="footerAddress">香港九龍觀塘海濱道123號物流中心大廈15樓</p>
+                    <p id="footerPhone">+852 1234 5678</p>
+                    <p id="footerEmail">info@globallogistics.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear"></span> Global Logistics Solutions. <span data-i18n="footer.rights">版權所有</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <button class="modal-nav modal-prev" id="modalPrev">&#10094;</button>
+            <button class="modal-nav modal-next" id="modalNext">&#10095;</button>
+            <img class="modal-main-image" id="modalMainImage" src="" alt="Product Image">
+            <div class="modal-thumbnails" id="modalThumbnails">
+                <!-- Thumbnails will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JSON data for labels and products
+        const labelsData = {
+            "zh-HK": {
+                "nav": {
+                    "home": "首頁",
+                    "about": "關於我們",
+                    "products": "產品及分類",
+                    "contact": "聯絡我們"
+                },
+                "hero": {
+                    "title": "全球物流解決方案",
+                    "dynamicTexts": ["高效、可靠、全球覆蓋", "專業物流，值得信賴", "您的全球供應鏈夥伴"],
+                    "cta": "聯絡我們"
+                },
+                "about": {
+                    "title": "關於我們",
+                    "text1": "我們是一家專業的物流公司，擁有超過20年的行業經驗，專注於為客戶提供全方位的物流解決方案。",
+                    "text2": "我們的服務範圍涵蓋海運、空運、陸運及倉儲管理，致力於為客戶提供高效、可靠且具成本效益的物流服務。",
+                    "text3": "憑藉全球網絡和先進的技術平台，我們能夠確保您的貨物安全、準時地送達目的地。"
+                },
+                "products": {
+                    "title": "產品及分類"
+                },
+                "contact": {
+                    "title": "聯絡我們",
+                    "info": "聯絡資訊",
+                    "address": "香港九龍觀塘海濱道123號物流中心大廈15樓",
+                    "viewMap": "查看地圖",
+                    "form": {
+                        "name": "姓名*",
+                        "email": "電郵*",
+                        "phone": "電話*",
+                        "contactMethod": "聯絡方式*",
+                        "emailOption": "電郵",
+                        "phoneOption": "電話",
+                        "both": "兩者皆可",
+                        "requirements": "您的需求*",
+                        "submit": "提交"
+                    }
+                },
+                "footer": {
+                    "company": "公司",
+                    "services": "服務",
+                    "contact": "聯絡資訊",
+                    "rights": "版權所有"
+                }
+            },
+            "en": {
+                "nav": {
+                    "home": "Home",
+                    "about": "About Us",
+                    "products": "Products & Categories",
+                    "contact": "Contact Us"
+                },
+                "hero": {
+                    "title": "Global Logistics Solutions",
+                    "dynamicTexts": ["Efficient, Reliable, Global Coverage", "Professional Logistics You Can Trust", "Your Global Supply Chain Partner"],
+                    "cta": "Contact Us"
+                },
+                "about": {
+                    "title": "About Us",
+                    "text1": "We are a professional logistics company with over 20 years of industry experience, focusing on providing comprehensive logistics solutions for our clients.",
+                    "text2": "Our services cover sea freight, air freight, land transportation and warehouse management, committed to providing efficient, reliable and cost-effective logistics services.",
+                    "text3": "With our global network and advanced technology platform, we ensure your goods reach their destination safely and on time."
+                },
+                "products": {
+                    "title": "Products & Categories"
+                },
+                "contact": {
+                    "title": "Contact Us",
+                    "info": "Contact Information",
+                    "address": "15/F, Logistics Center Building, 123 Harbour Road, Kwun Tong, Kowloon, Hong Kong",
+                    "viewMap": "View Map",
+                    "form": {
+                        "name": "Name*",
+                        "email": "Email*",
+                        "phone": "Phone*",
+                        "contactMethod": "Contact Method*",
+                        "emailOption": "Email",
+                        "phoneOption": "Phone",
+                        "both": "Both",
+                        "requirements": "Your Requirements*",
+                        "submit": "Submit"
+                    }
+                },
+                "footer": {
+                    "company": "Company",
+                    "services": "Services",
+                    "contact": "Contact Info",
+                    "rights": "All Rights Reserved"
+                }
+            }
+        };
+
+        const productsData = {
+            "categories": [
+                {
+                    "id": 1,
+                    "name": {
+                        "zh-HK": "海運服務",
+                        "en": "Sea Freight"
+                    },
+                    "image": "logistic3multi_images/shipping_b0ffa31b.jpg"
+                },
+                {
+                    "id": 2,
+                    "name": {
+                        "zh-HK": "空運服務",
+                        "en": "Air Freight"
+                    },
+                    "image": "logistic3multi_images/flight_77cba6ab.jpg"
+                },
+                {
+                    "id": 3,
+                    "name": {
+                        "zh-HK": "陸運服務",
+                        "en": "Land Transport"
+                    },
+                    "image": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                },
+                {
+                    "id": 4,
+                    "name": {
+                        "zh-HK": "倉儲服務",
+                        "en": "Warehousing"
+                    },
+                    "image": "https://images.unsplash.com/photo-1553413077-190dd305871c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                },
+                {
+                    "id": 5,
+                    "name": {
+                        "zh-HK": "供應鏈管理",
+                        "en": "Supply Chain"
+                    },
+                    "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                }
+            ],
+            "products": [
+                {
+                    "id": 1,
+                    "categoryId": 1,
+                    "name": {
+                        "zh-HK": "整櫃運輸",
+                        "en": "FCL Shipping"
+                    },
+                    "description": {
+                        "zh-HK": "提供完整的整櫃運輸解決方案，適合大批量貨物運輸。",
+                        "en": "Complete FCL shipping solutions for large volume cargo."
+                    },
+                    "images": [
+                        "logistic3multi_images/shipping_b0ffa31b.jpg",
+                        "logistic3multi_images/shipping2_bd5e5ec6.jpg"
+                    ]
+                },
+                {
+                    "id": 2,
+                    "categoryId": 1,
+                    "name": {
+                        "zh-HK": "拼箱運輸",
+                        "en": "LCL Shipping"
+                    },
+                    "description": {
+                        "zh-HK": "經濟實惠的拼箱運輸服務，適合中小批量貨物。",
+                        "en": "Cost-effective LCL shipping for small to medium volume cargo."
+                    },
+                    "images": [
+                        "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                    ]
+                },
+                {
+                    "id": 3,
+                    "categoryId": 2,
+                    "name": {
+                        "zh-HK": "急件空運",
+                        "en": "Express Air Freight"
+                    },
+                    "description": {
+                        "zh-HK": "快速可靠的急件空運服務，確保您的貨物準時送達。",
+                        "en": "Fast and reliable express air freight to ensure timely delivery."
+                    },
+                    "images": [
+                        "logistic3multi_images/distributecenter_1e4b12cc.jpg"
+                    ]
+                },
+                {
+                    "id": 4,
+                    "categoryId": 2,
+                    "name": {
+                        "zh-HK": "標準空運",
+                        "en": "Standard Air Freight"
+                    },
+                    "description": {
+                        "zh-HK": "經濟實惠的標準空運服務，平衡成本與時效。",
+                        "en": "Cost-effective standard air freight balancing cost and delivery time."
+                    },
+                    "images": [
+                        "logistic3multi_images/flight_77cba6ab.jpg"
+                    ]
+                },
+                {
+                    "id": 5,
+                    "categoryId": 3,
+                    "name": {
+                        "zh-HK": "跨境陸運",
+                        "en": "Cross-border Land Transport"
+                    },
+                    "description": {
+                        "zh-HK": "高效的跨境陸運服務，連接主要城市與港口。",
+                        "en": "Efficient cross-border land transport connecting major cities and ports."
+                    },
+                    "images": [
+                        "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                    ]
+                },
+                {
+                    "id": 6,
+                    "categoryId": 3,
+                    "name": {
+                        "zh-HK": "本地配送",
+                        "en": "Local Distribution"
+                    },
+                    "description": {
+                        "zh-HK": "可靠的本地配送服務，確保貨物安全送達目的地。",
+                        "en": "Reliable local distribution ensuring safe delivery to destination."
+                    },
+                    "images": [
+                        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                    ]
+                },
+                {
+                    "id": 7,
+                    "categoryId": 4,
+                    "name": {
+                        "zh-HK": "保稅倉儲",
+                        "en": "Bonded Warehousing"
+                    },
+                    "description": {
+                        "zh-HK": "安全可靠的保稅倉儲服務，提供靈活的存儲解決方案。",
+                        "en": "Secure and reliable bonded warehousing with flexible storage solutions."
+                    },
+                    "images": [
+                        "https://images.unsplash.com/photo-1553413077-190dd305871c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                    ]
+                },
+                {
+                    "id": 8,
+                    "categoryId": 4,
+                    "name": {
+                        "zh-HK": "智能倉庫",
+                        "en": "Smart Warehouse"
+                    },
+                    "description": {
+                        "zh-HK": "配備先進技術的智能倉庫，實現高效庫存管理。",
+                        "en": "Smart warehouse with advanced technology for efficient inventory management."
+                    },
+                    "images": [
+                        "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                    ]
+                },
+                {
+                    "id": 9,
+                    "categoryId": 5,
+                    "name": {
+                        "zh-HK": "供應鏈優化",
+                        "en": "Supply Chain Optimization"
+                    },
+                    "description": {
+                        "zh-HK": "專業的供應鏈優化服務，提升您的物流效率。",
+                        "en": "Professional supply chain optimization to enhance your logistics efficiency."
+                    },
+                    "images": [
+                        "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                    ]
+                }
+            ]
+        };
+
+        // Services for footer
+        const servicesData = {
+            "zh-HK": [
+                "海運服務",
+                "空運服務",
+                "陸運服務",
+                "倉儲服務",
+                "供應鏈管理",
+                "報關服務"
+            ],
+            "en": [
+                "Sea Freight",
+                "Air Freight",
+                "Land Transport",
+                "Warehousing",
+                "Supply Chain Management",
+                "Customs Clearance"
+            ]
+        };
+
+        // Global variables
+        let currentLanguage = 'zh-HK';
+        let currentCategoryId = 1;
+        let currentProductIndex = 0;
+        let currentImageIndex = 0;
+        let dynamicTextIndex = 0;
+        let dynamicTextInterval;
+
+        // DOM elements
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const heroTitle = document.getElementById('heroTitle');
+        const dynamicTextElement = document.getElementById('dynamicText');
+        const aboutText1 = document.getElementById('aboutText1');
+        const aboutText2 = document.getElementById('aboutText2');
+        const aboutText3 = document.getElementById('aboutText3');
+        const categoriesScroll = document.getElementById('categoriesScroll');
+        const productsContainer = document.getElementById('productsContainer');
+        const productModal = document.getElementById('productModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalPrev = document.getElementById('modalPrev');
+        const modalNext = document.getElementById('modalNext');
+        const modalMainImage = document.getElementById('modalMainImage');
+        const modalThumbnails = document.getElementById('modalThumbnails');
+        const contactAddress = document.getElementById('contactAddress');
+        const contactPhone = document.getElementById('contactPhone');
+        const contactEmail = document.getElementById('contactEmail');
+        const contactForm = document.getElementById('contactForm');
+        const footerAddress = document.getElementById('footerAddress');
+        const footerPhone = document.getElementById('footerPhone');
+        const footerEmail = document.getElementById('footerEmail');
+        const servicesList = document.getElementById('servicesList');
+        const currentYearElement = document.getElementById('currentYear');
+
+        // Initialize the application
+        function init() {
+            // Set current year
+            currentYearElement.textContent = new Date().getFullYear();
+            
+            // Load initial language
+            loadLanguage(currentLanguage);
+            
+            // Load categories and products
+            loadCategories();
+            loadProducts(currentCategoryId);
+            
+            // Load services for footer
+            loadServices();
+            
+            // Start dynamic text animation
+            startDynamicText();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Initialize Google Analytics (if available)
+            initGoogleAnalytics();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Menu toggle
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+
+            // Language switcher
+            langButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const lang = button.getAttribute('data-lang');
+                    switchLanguage(lang);
+                    
+                    // Update active state
+                    langButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                });
+            });
+
+            // Modal events
+            modalClose.addEventListener('click', closeModal);
+            modalPrev.addEventListener('click', showPrevImage);
+            modalNext.addEventListener('click', showNextImage);
+
+            // Contact form
+            contactForm.addEventListener('submit', handleFormSubmit);
+
+            // Close modal when clicking outside
+            productModal.addEventListener('click', (e) => {
+                if (e.target === productModal) {
+                    closeModal();
+                }
+            });
+
+            // Close menu when clicking on a link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('show');
+                });
+            });
+        }
+
+        // Load language content
+        function loadLanguage(lang) {
+    currentLanguage = lang;
+    const labels = labelsData[lang];
+
+    // Clear existing dynamic text interval
+    clearInterval(dynamicTextInterval);
+
+    // Close modal if open
+    if (productModal.style.display === 'block') {
+        closeModal();
+    }
+
+    // Update all elements with data-i18n attribute
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        const keys = key.split('.');
+        let value = labels;
+
+        for (const k of keys) {
+            value = value[k];
+        }
+
+        if (element.tagName === 'INPUT' && element.type !== 'submit') {
+            element.placeholder = value;
+        } else {
+            element.textContent = value;
+        }
+    });
+
+    // Update hero title
+    heroTitle.textContent = labels.hero.title;
+
+    // Update about us texts
+    aboutText1.textContent = labels.about.text1;
+    aboutText2.textContent = labels.about.text2;
+    aboutText3.textContent = labels.about.text3;
+
+    // Update contact information
+    contactAddress.textContent = labels.contact.address;
+    footerAddress.textContent = labels.contact.address;
+
+    // Update dynamic text
+    dynamicTextIndex = 0;
+    dynamicTextElement.textContent = labels.hero.dynamicTexts[dynamicTextIndex];
+
+    // Start new dynamic text interval
+    startDynamicText();
+
+    // Update categories and products
+    loadCategories();
+    loadProducts(currentCategoryId);
+
+    // Update services
+    loadServices();
+}
+
+        // Switch language
+        function switchLanguage(lang) {
+            loadLanguage(lang);
+        }
+
+        // Load categories
+        function loadCategories() {
+            categoriesScroll.innerHTML = '';
+            
+            productsData.categories.forEach(category => {
+                const categoryItem = document.createElement('div');
+                categoryItem.className = 'category-item';
+                if (category.id === currentCategoryId) {
+                    categoryItem.classList.add('active');
+                }
+                
+                categoryItem.innerHTML = `
+                    <div class="category-image">
+                        <img src="${category.image}" alt="${category.name[currentLanguage]}">
+                    </div>
+                    <div class="category-name">${category.name[currentLanguage]}</div>
+                `;
+                
+                categoryItem.addEventListener('click', () => {
+                    // Update active category
+                    document.querySelectorAll('.category-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    categoryItem.classList.add('active');
+                    
+                    // Load products for this category
+                    currentCategoryId = category.id;
+                    loadProducts(currentCategoryId);
+                });
+                
+                categoriesScroll.appendChild(categoryItem);
+            });
+        }
+
+        // Load products for a category
+        function loadProducts(categoryId) {
+            productsContainer.innerHTML = '';
+            
+            const categoryProducts = productsData.products.filter(
+                product => product.categoryId === categoryId
+            );
+            
+            categoryProducts.forEach((product, index) => {
+                const productItem = document.createElement('div');
+                productItem.className = 'product-item';
+                
+                productItem.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.images[0]}" alt="${product.name[currentLanguage]}">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name[currentLanguage]}</div>
+                        <div class="product-description">${product.description[currentLanguage]}</div>
+                    </div>
+                `;
+                
+                productItem.addEventListener('click', () => {
+                    openProductModal(product, index);
+                });
+                
+                productsContainer.appendChild(productItem);
+            });
+        }
+
+        // Open product modal
+        function openProductModal(product, index) {
+            currentProductIndex = index;
+            currentImageIndex = 0;
+            
+            // Set main image
+            modalMainImage.src = product.images[0];
+            modalMainImage.alt = product.name[currentLanguage];
+            
+            // Clear and load thumbnails
+            modalThumbnails.innerHTML = '';
+            
+            product.images.forEach((image, imgIndex) => {
+                const thumbnail = document.createElement('img');
+                thumbnail.className = 'modal-thumbnail';
+                if (imgIndex === 0) {
+                    thumbnail.classList.add('active');
+                }
+                thumbnail.src = image;
+                thumbnail.alt = `${product.name[currentLanguage]} - Image ${imgIndex + 1}`;
+                
+                thumbnail.addEventListener('click', () => {
+                    currentImageIndex = imgIndex;
+                    modalMainImage.src = image;
+                    
+                    // Update active thumbnail
+                    document.querySelectorAll('.modal-thumbnail').forEach(thumb => {
+                        thumb.classList.remove('active');
+                    });
+                    thumbnail.classList.add('active');
+                });
+                
+                modalThumbnails.appendChild(thumbnail);
+            });
+            
+            // Show modal
+            productModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal() {
+            productModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Show previous image
+        function showPrevImage() {
+            const categoryProducts = productsData.products.filter(
+                product => product.categoryId === currentCategoryId
+            );
+            const product = categoryProducts[currentProductIndex];
+            
+            currentImageIndex = (currentImageIndex - 1 + product.images.length) % product.images.length;
+            modalMainImage.src = product.images[currentImageIndex];
+            
+            // Update active thumbnail
+            document.querySelectorAll('.modal-thumbnail').forEach((thumb, index) => {
+                thumb.classList.toggle('active', index === currentImageIndex);
+            });
+        }
+
+        // Show next image
+        function showNextImage() {
+            const categoryProducts = productsData.products.filter(
+                product => product.categoryId === currentCategoryId
+            );
+            const product = categoryProducts[currentProductIndex];
+            
+            currentImageIndex = (currentImageIndex + 1) % product.images.length;
+            modalMainImage.src = product.images[currentImageIndex];
+            
+            // Update active thumbnail
+            document.querySelectorAll('.modal-thumbnail').forEach((thumb, index) => {
+                thumb.classList.toggle('active', index === currentImageIndex);
+            });
+        }
+
+        // Start dynamic text animation
+       function startDynamicText() {
+           // Clear any existing interval to avoid multiple intervals running
+           if (dynamicTextInterval) {
+               clearInterval(dynamicTextInterval);
+           }
+
+           const labels = labelsData[currentLanguage];
+           const texts = labels.hero.dynamicTexts;
+
+           dynamicTextInterval = setInterval(() => {
+               dynamicTextIndex = (dynamicTextIndex + 1) % texts.length;
+               dynamicTextElement.style.opacity = 0;
+
+               setTimeout(() => {
+                   dynamicTextElement.textContent = texts[dynamicTextIndex];
+                   dynamicTextElement.style.opacity = 1;
+               }, 500);
+           }, 3000);
+       }
+
+        // Load services for footer
+        function loadServices() {
+            servicesList.innerHTML = '';
+            
+            const services = servicesData[currentLanguage];
+            
+            services.forEach(service => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#products';
+                a.textContent = service;
+                li.appendChild(a);
+                servicesList.appendChild(li);
+            });
+        }
+
+        // Handle form submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                contactMethod: document.querySelector('input[name="contactMethod"]:checked').value,
+                requirements: document.getElementById('requirements').value
+            };
+            
+            // In a real implementation, you would send this data via EmailJS
+            // For this example, we'll just show an alert
+            alert(currentLanguage === 'zh-HK' 
+                ? `感謝您的查詢，${formData.name}！我們會盡快回覆您。` 
+                : `Thank you for your inquiry, ${formData.name}! We will get back to you soon.`);
+            
+            // Reset form
+            contactForm.reset();
+        }
+
+        // Initialize Google Analytics
+        function initGoogleAnalytics() {
+            // This is a placeholder for Google Analytics initialization
+            // In a real implementation, you would include the GA script and initialize it with your tracking ID
+            // For example:
+            /*
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'GA_MEASUREMENT_ID');
+            */
+            
+            console.log('Google Analytics would be initialized here if a tracking ID was provided');
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
